@@ -45,14 +45,8 @@ plain file/static server.)
 
 ## Halcyon link
 
-Halcyon's Play button links to its repo, `ddalcu/halcyon`
-(`https://github.com/ddalcu/halcyon`), as given. Note: the
-`LordChinaLlama` token on this machine could not actually read that
-repo when checked (GitHub API 404 / git 403, and it isn't in the
-token's collaborator list — only `ddalcu/adicraft` is), so its contents
-and whether it has a GitHub Pages site are unverified; the guessed
-Pages address `ddalcu.github.io/halcyon/` returned 404 without access.
-If/when a Pages site exists, point the Play href in
-`games/halcyon.html` at it instead (marked `PLAY LINK` there). Adding
-`ddalcu/halcyon` to the fine-grained PAT's repo access would let the
-token read it directly.
+Halcyon's Play button links to its official site, `h.sparkycraft.com`
+(`https://h.sparkycraft.com/`); the repo `ddalcu/halcyon` is kept as a
+secondary link under it. (When this was wired up, `h.sparkycraft.com`
+resolved through Cloudflare but its origin timed out with a 522 —
+the link is as given, the official site just needs to be up.)
