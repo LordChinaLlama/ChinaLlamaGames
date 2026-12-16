@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%SITE_TITLE%%</title>
+<meta name="description" content="%%META_DESC%%">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%SITE_TITLE%%">
+<meta property="og:description" content="%%META_DESC%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%SITE_TITLE%%">
+<meta name="twitter:description" content="%%META_DESC%%">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<link rel="icon" href="assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="assets/chinalama-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button type="button" class="logo-btn" id="logoBtn" title="Click the logo — it spins!" aria-label="ChinaLlama Games logo. Click to spin!">
+    <span class="logo-spin" id="logoSpin">
+      <img src="assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195">
+    </span>
+    <span class="logo-ring" id="logoRing" aria-hidden="true"></span>
+  </button>
+
+  <div class="header-text">
+    <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
+    <p class="tagline">&ldquo;A bunch of games made by me&rdquo;</p>
+    <p class="spin-hint">psst &mdash; click the logo, it spins &#8635;</p>
+  </div>
+</header>
+
+<main>
+  <div class="jump-back" id="jumpBack" hidden>
+    <a class="back-btn" id="jumpBackLink" href="#">&#8635; Jump back in</a>
+  </div>
+
+  %%FEATURED%%
+
+  <section class="games-grid" aria-label="Games">
+%%CARDS%%
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>That&rsquo;s it, for now &mdash; more games coming&hellip; eventually.</p>
+  <p class="footer-links"><a href="%%GITHUB_PROFILE%%" target="_blank" rel="noopener">ChinaLlama on GitHub &#8599;</a> &middot; &copy; <span id="yearNow">%%YEAR%%</span> ChinaLlama Games</p>
+  <p><button type="button" class="replay-btn" id="replayIntro">&#8635; Replay the intro</button> <button type="button" class="replay-btn" id="soundToggle">&#9834; Sound on</button></p>
+</footer>
+
+<div class="alien-game" id="alienGame" hidden role="dialog" aria-modal="true" aria-label="Alien asteroids mini-game">
+  <canvas id="alienCanvas"></canvas>
+  <div class="alien-hud">
+    <div class="alien-score">SCORE <span id="alienScore">00000</span></div>
+    <div class="alien-wave" id="alienWave">WAVE 1</div>
+    <div class="alien-lives" id="alienLives" aria-label="Lives"></div>
+    <button type="button" class="alien-close" id="alienCloseBtn" aria-label="Close game (Esc)">&#10005;</button>
+  </div>
+  <div class="alien-panel" id="alienStart">
+    <h2 class="alien-title">ALIEN<span>ASTEROIDS</span></h2>
+    <p class="alien-controls">&#8592; &#8594; turn &nbsp;&middot;&nbsp; &#8593; thrust &nbsp;&middot;&nbsp; SPACE fire &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; ESC quit</p>
+    <p class="alien-best" id="alienBest"></p>
+    <button type="button" class="alien-btn" id="alienStartBtn">&#9654; Launch</button>
+    <p class="alien-tip">Blast the rocks. Dodge the rest. Mind the saucer.</p>
+  </div>
+  <div class="alien-panel" id="alienPaused" hidden>
+    <h2 class="alien-title small">PAUSED</h2>
+    <p class="alien-controls">Press P to resume</p>
+  </div>
+  <div class="alien-panel" id="alienBoard" hidden>
+    <h2 class="alien-title small">GAME OVER</h2>
+    <p class="alien-final">SCORE <span id="alienFinalScore">0</span></p>
+    <form id="alienEntryForm" class="alien-entry">
+      <label for="alienInitials">New high score! Enter your initials (up to 4):</label>
+      <div class="alien-entry-row">
+        <input id="alienInitials" maxlength="4" size="4" autocomplete="off" spellcheck="false" aria-label="Your initials, up to 4 letters">
+        <button type="submit" class="alien-btn small">Save</button>
+      </div>
+    </form>
+    <ol class="alien-board-list" id="alienBoardList"></ol>
+    <div class="alien-board-btns">
+      <button type="button" class="alien-btn" id="alienAgainBtn">&#9654; Play again</button>
+      <button type="button" class="alien-btn ghost" id="alienBackBtn">Back to site</button>
+    </div>
+  </div>
+  <div class="alien-touch" aria-hidden="true">
+    <button type="button" data-alien-key="left">&#9664;</button>
+    <button type="button" data-alien-key="right">&#9654;</button>
+    <button type="button" data-alien-key="thrust">&#9650;</button>
+    <button type="button" data-alien-key="fire">&#9679;</button>
+  </div>
+</div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<script src="script.js"></script>
+</body>
+</html>

@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CentroidZ — ChinaLlama Games</title>
 <meta name="description" content="A math game about triangle centroids. One wrong answer ends your run — how long can you go without one?">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CentroidZ">
+<meta property="og:description" content="A math game about triangle centroids. One wrong answer ends your run — how long can you go without one?">
+<meta property="og:image" content="../assets/shots/centroidz-game.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CentroidZ">
+<meta name="twitter:description" content="A math game about triangle centroids. One wrong answer ends your run — how long can you go without one?">
+<meta name="twitter:image" content="../assets/shots/centroidz-game.webp">
 <link rel="icon" href="../assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="../assets/chinalama-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -14,40 +24,64 @@
 <body>
 
 <header class="site-header compact">
-  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home" style="display:block;">
-    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false"></span>
+  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home">
+    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195"></span>
   </a>
   <a class="site-title-link" href="../index.html" aria-label="ChinaLlama Games — home">
-    <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
+    <h1 id="siteTitle" class="compact-title" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
   </a>
 </header>
 
-<main class="game-page">
+<main class="game-page" style="--accent: #35b6e8">
   <a class="back-btn" href="../index.html">&#8592; All games</a>
 
   <figure class="logo-stage">
-    <img src="../assets/centroidz.png" alt="CentroidZ logo — a triangle with lines meeting at its centre" draggable="false">
+    <img src="../assets/centroidz.png" alt="CentroidZ logo — a triangle with lines meeting at its centre" draggable="false" width="512" height="512">
   </figure>
 
   <h2 class="game-title">CentroidZ</h2>
-  <p class="game-lede">The math game about triangle centroids &mdash; one wrong answer ends your run.</p>
+  <p class="chips"><span class="chip">Math arcade</span> <span class="chip">Solo</span> <span class="chip">Quick runs</span></p>
+  <p class="game-lede">The math game about triangle centroids — one wrong answer ends your run.</p>
   <div class="game-body">
-    <p>You&rsquo;re shown a triangle on a coordinate graph and a question about it. Answer by picking a multiple-choice option or typing the exact coordinates &mdash; faster, harder answers without hints earn more points.</p>
-    <ul>
-      <li>One wrong answer ends the run &mdash; with a step-by-step explanation of the right one</li>
-      <li>Easy, Normal and Hard difficulties (Hard has no hints, and pays the most)</li>
-      <li>Chase a Top-10 score saved on your device</li>
-    </ul>
+      <p>You're shown a triangle on a coordinate graph and a question about it. Answer by picking a multiple-choice option or typing the exact coordinates — faster, harder answers without hints earn more points.</p>
+      <ul>
+        <li>One wrong answer ends the run — with a step-by-step explanation of the right one</li>
+        <li>Easy, Normal and Hard difficulties (Hard has no hints, and pays the most)</li>
+        <li>Chase a Top-10 score saved on your device</li>
+      </ul>
   </div>
 
-  <!-- PLAY LINK (local): CentroidZ sits next to this site folder.
-       On GitHub Pages, replace this href with the game's hosted URL. -->
-  <a class="play-btn" href="../../CentroidZ/index.html">&#9654; Play CentroidZ</a>
+  <a class="play-btn" id="play" href="../../CentroidZ/index.html" data-play-slug="centroidz">&#9654; Play CentroidZ</a>
+  
+
+<section class="shots" aria-label="Screenshots">
+    <h3 class="shots-title">Screenshots</h3>
+    <div class="shots-grid">
+      <figure>
+        <a class="shot" href="../assets/shots/centroidz-game.webp"><img src="../assets/shots/centroidz-game.webp" alt="CentroidZ question screen: triangle ABC on a coordinate graph asking for the x-coordinate of its centroid" draggable="false" loading="lazy" width="1100" height="880"></a>
+        <figcaption>One question at a time — find the centroid before the timer does.</figcaption>
+      </figure>
+<figure>
+        <a class="shot" href="../assets/shots/centroidz-menu.webp"><img src="../assets/shots/centroidz-menu.webp" alt="CentroidZ main menu with Play, Top 10, Learn the Math and Settings buttons" draggable="false" loading="lazy" width="1100" height="880"></a>
+        <figcaption>Main menu: Play, Top 10, Learn the Math, Settings.</figcaption>
+      </figure>
+    </div>
+  </section>
 </main>
 
+<nav class="next-game" aria-label="Next game">
+  <a href="clicker.html">Next game: Super Cool Clicker Game &#8594;</a>
+</nav>
+
 <footer class="site-footer">
-  <p class="small">ChinaLlama Games &middot; (2026)</p>
+  <p class="small">ChinaLlama Games &middot; &copy; <span id="yearNow">2026</span></p>
 </footer>
+
+<dialog class="lightbox" id="shotLightbox" aria-label="Screenshot viewer">
+  <button type="button" class="lightbox-close" id="shotClose" aria-label="Close screenshot">&times;</button>
+  <img id="shotImg" src="" alt="">
+  <p id="shotCaption"></p>
+</dialog>
 
 <script src="../script.js"></script>
 </body>

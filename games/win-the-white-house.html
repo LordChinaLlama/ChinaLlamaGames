@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Win the White House — ChinaLlama Games</title>
 <meta name="description" content="A modded version of Win the White House: run for president, tour the states, and collect the electoral votes to win.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Win the White House">
+<meta property="og:description" content="A modded version of Win the White House: run for president, tour the states, and collect the electoral votes to win.">
+<meta property="og:image" content="../assets/shots/wtwh-map.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Win the White House">
+<meta name="twitter:description" content="A modded version of Win the White House: run for president, tour the states, and collect the electoral votes to win.">
+<meta name="twitter:image" content="../assets/shots/wtwh-map.webp">
 <link rel="icon" href="../assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="../assets/chinalama-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -14,35 +24,65 @@
 <body>
 
 <header class="site-header compact">
-  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home" style="display:block;">
-    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false"></span>
+  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home">
+    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195"></span>
   </a>
   <a class="site-title-link" href="../index.html" aria-label="ChinaLlama Games — home">
-    <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
+    <h1 id="siteTitle" class="compact-title" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
   </a>
 </header>
 
-<main class="game-page">
+<main class="game-page" style="--accent: #ff7a1a">
   <a class="back-btn" href="../index.html">&#8592; All games</a>
 
   <figure class="logo-stage">
-    <img src="../assets/win-the-white-house.webp" alt="Win the White House logo" draggable="false">
+    <img src="../assets/wtwh-logo.webp" alt="Win the White House logo — the White House between balloons with a donkey and an elephant" draggable="false" width="750" height="500">
   </figure>
 
   <h2 class="game-title">Win the White House</h2>
-  <p class="game-lede">A modded version of Win the White House &mdash; run for president, tour the states, and collect the electoral votes to win.</p>
+  <p class="chips"><span class="chip">Election strategy</span> <span class="chip">Solo</span> <span class="chip">Road to 270</span></p>
+  <p class="game-lede">A modded version of Win the White House — run for president, tour the states, and collect the electoral votes to win.</p>
   <div class="game-body">
-    <p>This is a <strong>modded version</strong> of the election game Win the White House. Hit the campaign trail, answer the big questions voters care about, and win state after state on your way to 270 electoral votes. Pick your running mate, watch your poll numbers, and see if you can take the White House.</p>
+      <p>This is a <strong>modded version</strong> of the election game Win the White House. Hit the campaign trail, answer the big questions voters care about, and win state after state on your way to 270 electoral votes. Pick your running mate, watch your poll numbers, and see if you can take the White House.</p>
+      <ul>
+        <li>Build your candidate — appearance, home state, party and debate issues</li>
+        <li>Campaign state by state: fundraising, polling, media and appearances</li>
+        <li>First to 270 electoral votes takes the White House</li>
+        <li>ChinaLlama Edition — an unofficial modification of the iCivics original</li>
+      </ul>
   </div>
 
-  <!-- PLAY LINK (local): the modded game sits next to this site folder.
-       On GitHub Pages, replace this href with the game's hosted URL. -->
-  <a class="play-btn" href="../../../../WinTheWhiteHouse-Mod/index.html">&#9654; Play Win the White House</a>
+  <a class="play-btn" id="play" href="../../../../WinTheWhiteHouse-Mod/index.html" data-play-slug="win-the-white-house">&#9654; Play Win the White House</a>
+  
+
+<section class="shots" aria-label="Screenshots">
+    <h3 class="shots-title">Screenshots</h3>
+    <div class="shots-grid">
+      <figure>
+        <a class="shot" href="../assets/shots/wtwh-map.webp"><img src="../assets/shots/wtwh-map.webp" alt="Win the White House campaign map showing red and blue states with electoral vote counts" draggable="false" loading="lazy" width="1280" height="800"></a>
+        <figcaption>The campaign trail — chase electoral votes state by state.</figcaption>
+      </figure>
+<figure>
+        <a class="shot" href="../assets/shots/wtwh-title.webp"><img src="../assets/shots/wtwh-title.webp" alt="Win the White House title screen with a candidate at a podium and a New Game button" draggable="false" loading="lazy" width="1280" height="800"></a>
+        <figcaption>Title screen — the modded ChinaLlama Edition.</figcaption>
+      </figure>
+    </div>
+  </section>
 </main>
 
+<nav class="next-game" aria-label="Next game">
+  <a href="centroidz.html">Next game: CentroidZ &#8594;</a>
+</nav>
+
 <footer class="site-footer">
-  <p class="small">ChinaLlama Games &middot; (2026)</p>
+  <p class="small">ChinaLlama Games &middot; &copy; <span id="yearNow">2026</span></p>
 </footer>
+
+<dialog class="lightbox" id="shotLightbox" aria-label="Screenshot viewer">
+  <button type="button" class="lightbox-close" id="shotClose" aria-label="Close screenshot">&times;</button>
+  <img id="shotImg" src="" alt="">
+  <p id="shotCaption"></p>
+</dialog>
 
 <script src="../script.js"></script>
 </body>

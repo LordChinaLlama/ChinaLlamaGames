@@ -4,68 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ChinaLlama Games</title>
-<meta name="description" content="ChinaLlama Games — a bunch of games made by me. Win the White House, CentroidZ, Adrian's Super Cool Clicker Game, and Halcyon.">
+<meta name="description" content="ChinaLlama Games — a bunch of games made by me. Win the White House, CentroidZ, Adrian&#x27;s Super Cool Clicker Game, and Halcyon.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChinaLlama Games">
+<meta property="og:description" content="ChinaLlama Games — a bunch of games made by me. Win the White House, CentroidZ, Adrian&#x27;s Super Cool Clicker Game, and Halcyon.">
+<meta property="og:image" content="assets/shots/wtwh-map.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChinaLlama Games">
+<meta name="twitter:description" content="ChinaLlama Games — a bunch of games made by me. Win the White House, CentroidZ, Adrian&#x27;s Super Cool Clicker Game, and Halcyon.">
+<meta name="twitter:image" content="assets/shots/wtwh-map.webp">
 <link rel="icon" href="assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="assets/chinalama-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
+<div class="stars" id="stars" aria-hidden="true"></div>
 
 <header class="site-header">
   <button type="button" class="logo-btn" id="logoBtn" title="Click the logo — it spins!" aria-label="ChinaLlama Games logo. Click to spin!">
     <span class="logo-spin" id="logoSpin">
-      <img src="assets/chinalama-logo.png" alt="" draggable="false">
+      <img src="assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195">
     </span>
+    <span class="logo-ring" id="logoRing" aria-hidden="true"></span>
   </button>
 
   <div class="header-text">
     <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
     <p class="tagline">&ldquo;A bunch of games made by me&rdquo;</p>
-    <p class="year">(2026)</p>
     <p class="spin-hint">psst &mdash; click the logo, it spins &#8635;</p>
   </div>
 </header>
 
 <main>
+  <div class="jump-back" id="jumpBack" hidden>
+    <a class="back-btn" id="jumpBackLink" href="#">&#8635; Jump back in</a>
+  </div>
+
+  <section class="featured" style="--accent: #ff7a1a; --reveal-delay: 2.55s" aria-label="Featured game: Win the White House">
+    <a class="featured-media" href="games/win-the-white-house.html" aria-label="Win the White House — open its game page">
+      <img src="assets/shots/wtwh-map.webp" alt="Win the White House campaign map showing red and blue states with electoral vote counts" draggable="false" fetchpriority="high" width="1280" height="800">
+    </a>
+    <div class="featured-text">
+      <p class="kicker">Featured game</p>
+      <h2><a href="games/win-the-white-house.html">Win the White House</a></h2>
+      <p class="chips"><span class="chip">Election strategy</span> <span class="chip">Solo</span> <span class="chip">Road to 270</span></p>
+      <p class="featured-desc">The modded ChinaLlama edition — run for president, tour the states, and collect the electoral votes to win the White House.</p>
+      <p class="card-actions">
+        <a class="play-btn small" href="../../../WinTheWhiteHouse-Mod/index.html" data-play-slug="win-the-white-house" data-play-title="Win the White House">&#9654; Play now</a>
+        <a class="details-link" href="games/win-the-white-house.html">About this game &#8594;</a>
+      </p>
+    </div>
+  </section>
+
   <section class="games-grid" aria-label="Games">
-
-    <article class="game-item">
-      <a class="game-btn stretch" href="games/win-the-white-house.html" aria-label="Win the White House (modded version) — open its game page">
-        <img src="assets/win-the-white-house.webp" alt="Win the White House logo" draggable="false">
-      </a>
-      <p class="game-desc">The modded version of the election game &mdash; run for president, tour the states, and collect the electoral votes to win the White House.</p>
-    </article>
-
-    <article class="game-item">
+<article class="game-item" style="--accent: #35b6e8; --reveal-delay: 2.78s">
       <a class="game-btn" href="games/centroidz.html" aria-label="CentroidZ — open its game page">
-        <img src="assets/centroidz.png" alt="CentroidZ logo — a triangle with lines meeting at its centre" draggable="false">
+        <img src="assets/centroidz.png" alt="CentroidZ logo — a triangle with lines meeting at its centre" draggable="false" loading="lazy" width="512" height="512">
       </a>
-      <p class="game-desc">The triangle-centroid math game &mdash; one wrong answer ends your run. How long can you last?</p>
+      <h3 class="game-name"><a href="games/centroidz.html">CentroidZ</a></h3>
+      <p class="chips small"><span class="chip">Math arcade</span> <span class="chip">Solo</span> <span class="chip">Quick runs</span></p>
+      <p class="game-desc">The triangle-centroid math game — one wrong answer ends your run. How long can you last?</p>
+      <p class="card-actions">
+        <a class="mini-play" href="../CentroidZ/index.html" data-play-slug="centroidz" data-play-title="CentroidZ">&#9654; Play</a>
+        <a class="details-link" href="games/centroidz.html">Details &#8594;</a>
+      </p>
     </article>
-
-    <article class="game-item">
-      <a class="game-btn" href="games/clicker.html" aria-label="Adrian's Super Cool Clicker Game — open its game page">
-        <img src="assets/clicker-pinwheel.svg" alt="Adrian's Super Cool Clicker Game logo — a colourful pinwheel" draggable="false">
+<article class="game-item" style="--accent: #ffb020; --reveal-delay: 3.00s">
+      <a class="game-btn" href="games/clicker.html" aria-label="Adrian&#x27;s Super Cool Clicker Game — open its game page">
+        <img src="assets/clicker-pinwheel.svg" alt="Adrian&#x27;s Super Cool Clicker Game logo — a colourful pinwheel" draggable="false" loading="lazy" width="200" height="200">
       </a>
-      <p class="game-desc">Adrian&rsquo;s Super Cool Clicker Game &mdash; click the pinwheel, catch golden pinwheels, and beat Sparky.</p>
+      <h3 class="game-name"><a href="games/clicker.html">Super Cool Clicker Game</a></h3>
+      <p class="chips small"><span class="chip">Idle clicker</span> <span class="chip">Solo</span> <span class="chip">Beat Sparky</span></p>
+      <p class="game-desc">Click the pinwheel, catch golden pinwheels, and beat Sparky.</p>
+      <p class="card-actions">
+        <a class="mini-play" href="../clickergame/index.html" data-play-slug="clicker" data-play-title="Adrian&#x27;s Super Cool Clicker Game">&#9654; Play</a>
+        <a class="details-link" href="games/clicker.html">Details &#8594;</a>
+      </p>
     </article>
-
-    <article class="game-item">
+<article class="game-item" style="--accent: #c87f4a; --reveal-delay: 3.22s">
       <a class="game-btn" href="games/halcyon.html" aria-label="Halcyon — open its game page">
-        <img src="assets/halcyon.png" alt="Halcyon logo" draggable="false">
+        <img src="assets/halcyon.webp" alt="Halcyon logo — rusty metal lettering on black" draggable="false" loading="lazy" width="1400" height="354">
       </a>
-      <p class="game-desc">A brand-new game from ChinaLlama Games &mdash; play it at h.sparkycraft.com.</p>
+      <h3 class="game-name"><a href="games/halcyon.html">Halcyon</a></h3>
+      <p class="chips small"><span class="chip">New release</span> <span class="chip">Off-site play</span> <span class="chip">h.sparkycraft.com</span></p>
+      <p class="game-desc">A brand-new game from ChinaLlama Games — play it at its official site, h.sparkycraft.com.</p>
+      <p class="card-actions">
+        <a class="mini-play" href="https://h.sparkycraft.com/" target="_blank" rel="noopener" data-play-slug="halcyon" data-play-title="Halcyon">&#9654; Play</a>
+        <a class="details-link" href="games/halcyon.html">Details &#8594;</a>
+      </p>
     </article>
-
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>Thats it, for now (More games coming... eventually)</p>
+  <p>That&rsquo;s it, for now &mdash; more games coming&hellip; eventually.</p>
+  <p class="footer-links"><a href="https://github.com/LordChinaLlama" target="_blank" rel="noopener">ChinaLlama on GitHub &#8599;</a> &middot; &copy; <span id="yearNow">2026</span> ChinaLlama Games</p>
+  <p><button type="button" class="replay-btn" id="replayIntro">&#8635; Replay the intro</button> <button type="button" class="replay-btn" id="soundToggle">&#9834; Sound on</button></p>
 </footer>
 
+<div class="alien-game" id="alienGame" hidden role="dialog" aria-modal="true" aria-label="Alien asteroids mini-game">
+  <canvas id="alienCanvas"></canvas>
+  <div class="alien-hud">
+    <div class="alien-score">SCORE <span id="alienScore">00000</span></div>
+    <div class="alien-wave" id="alienWave">WAVE 1</div>
+    <div class="alien-lives" id="alienLives" aria-label="Lives"></div>
+    <button type="button" class="alien-close" id="alienCloseBtn" aria-label="Close game (Esc)">&#10005;</button>
+  </div>
+  <div class="alien-panel" id="alienStart">
+    <h2 class="alien-title">ALIEN<span>ASTEROIDS</span></h2>
+    <p class="alien-controls">&#8592; &#8594; turn &nbsp;&middot;&nbsp; &#8593; thrust &nbsp;&middot;&nbsp; SPACE fire &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; ESC quit</p>
+    <p class="alien-best" id="alienBest"></p>
+    <button type="button" class="alien-btn" id="alienStartBtn">&#9654; Launch</button>
+    <p class="alien-tip">Blast the rocks. Dodge the rest. Mind the saucer.</p>
+  </div>
+  <div class="alien-panel" id="alienPaused" hidden>
+    <h2 class="alien-title small">PAUSED</h2>
+    <p class="alien-controls">Press P to resume</p>
+  </div>
+  <div class="alien-panel" id="alienBoard" hidden>
+    <h2 class="alien-title small">GAME OVER</h2>
+    <p class="alien-final">SCORE <span id="alienFinalScore">0</span></p>
+    <form id="alienEntryForm" class="alien-entry">
+      <label for="alienInitials">New high score! Enter your initials (up to 4):</label>
+      <div class="alien-entry-row">
+        <input id="alienInitials" maxlength="4" size="4" autocomplete="off" spellcheck="false" aria-label="Your initials, up to 4 letters">
+        <button type="submit" class="alien-btn small">Save</button>
+      </div>
+    </form>
+    <ol class="alien-board-list" id="alienBoardList"></ol>
+    <div class="alien-board-btns">
+      <button type="button" class="alien-btn" id="alienAgainBtn">&#9654; Play again</button>
+      <button type="button" class="alien-btn ghost" id="alienBackBtn">Back to site</button>
+    </div>
+  </div>
+  <div class="alien-touch" aria-hidden="true">
+    <button type="button" data-alien-key="left">&#9664;</button>
+    <button type="button" data-alien-key="right">&#9654;</button>
+    <button type="button" data-alien-key="thrust">&#9650;</button>
+    <button type="button" data-alien-key="fire">&#9679;</button>
+  </div>
+</div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+{
+  "site": {
+    "title": "ChinaLlama Games",
+    "tagline": "A bunch of games made by me",
+    "description": "ChinaLlama Games — a bunch of games made by me. Win the White House, CentroidZ, Adrian's Super Cool Clicker Game, and Halcyon.",
+    "siteUrl": "",
+    "ogImage": "assets/shots/wtwh-map.webp",
+    "githubProfile": "https://github.com/LordChinaLlama"
+  },
+  "games": [
+    {
+      "slug": "win-the-white-house",
+      "title": "Win the White House",
+      "featured": true,
+      "accent": "#ff7a1a",
+      "chips": ["Election strategy", "Solo", "Road to 270"],
+      "cardDesc": "The modded ChinaLlama edition — run for president, tour the states, and collect the electoral votes to win the White House.",
+      "lede": "A modded version of Win the White House — run for president, tour the states, and collect the electoral votes to win.",
+      "body": [
+        "This is a <strong>modded version</strong> of the election game Win the White House. Hit the campaign trail, answer the big questions voters care about, and win state after state on your way to 270 electoral votes. Pick your running mate, watch your poll numbers, and see if you can take the White House."
+      ],
+      "features": [
+        "Build your candidate — appearance, home state, party and debate issues",
+        "Campaign state by state: fundraising, polling, media and appearances",
+        "First to 270 electoral votes takes the White House",
+        "ChinaLlama Edition — an unofficial modification of the iCivics original"
+      ],
+      "logo": "assets/wtwh-logo.webp",
+      "logoAlt": "Win the White House logo — the White House between balloons with a donkey and an elephant",
+      "logoFill": true,
+      "heroScreenshot": "assets/shots/wtwh-map.webp",
+      "screenshots": [
+        { "src": "assets/shots/wtwh-map.webp", "alt": "Win the White House campaign map showing red and blue states with electoral vote counts", "caption": "The campaign trail — chase electoral votes state by state." },
+        { "src": "assets/shots/wtwh-title.webp", "alt": "Win the White House title screen with a candidate at a podium and a New Game button", "caption": "Title screen — the modded ChinaLlama Edition." }
+      ],
+      "playLocal": "../../../WinTheWhiteHouse-Mod/index.html",
+      "playHosted": "",
+      "playLabel": "Play Win the White House",
+      "metaDescription": "A modded version of Win the White House: run for president, tour the states, and collect the electoral votes to win."
+    },
+    {
+      "slug": "centroidz",
+      "title": "CentroidZ",
+      "featured": false,
+      "accent": "#35b6e8",
+      "chips": ["Math arcade", "Solo", "Quick runs"],
+      "cardDesc": "The triangle-centroid math game — one wrong answer ends your run. How long can you last?",
+      "lede": "The math game about triangle centroids — one wrong answer ends your run.",
+      "body": [
+        "You're shown a triangle on a coordinate graph and a question about it. Answer by picking a multiple-choice option or typing the exact coordinates — faster, harder answers without hints earn more points."
+      ],
+      "features": [
+        "One wrong answer ends the run — with a step-by-step explanation of the right one",
+        "Easy, Normal and Hard difficulties (Hard has no hints, and pays the most)",
+        "Chase a Top-10 score saved on your device"
+      ],
+      "logo": "assets/centroidz.png",
+      "logoAlt": "CentroidZ logo — a triangle with lines meeting at its centre",
+      "logoFill": false,
+      "screenshots": [
+        { "src": "assets/shots/centroidz-game.webp", "alt": "CentroidZ question screen: triangle ABC on a coordinate graph asking for the x-coordinate of its centroid", "caption": "One question at a time — find the centroid before the timer does." },
+        { "src": "assets/shots/centroidz-menu.webp", "alt": "CentroidZ main menu with Play, Top 10, Learn the Math and Settings buttons", "caption": "Main menu: Play, Top 10, Learn the Math, Settings." }
+      ],
+      "playLocal": "../CentroidZ/index.html",
+      "playHosted": "",
+      "playLabel": "Play CentroidZ",
+      "metaDescription": "A math game about triangle centroids. One wrong answer ends your run — how long can you go without one?"
+    },
+    {
+      "slug": "clicker",
+      "title": "Adrian's Super Cool Clicker Game",
+      "shortTitle": "Super Cool Clicker Game",
+      "featured": false,
+      "accent": "#ffb020",
+      "chips": ["Idle clicker", "Solo", "Beat Sparky"],
+      "cardDesc": "Click the pinwheel, catch golden pinwheels, and beat Sparky.",
+      "lede": "Click the pinwheel, chase golden pinwheels, and beat Sparky.",
+      "body": [
+        "Spend what you earn on generators that earn automatically — even while you're away — then ascend for Prestige Stars when a run slows down and start bigger."
+      ],
+      "features": [
+        "11 auto-earning generators, ~50 upgrades, quests and lucky spins",
+        "Golden pinwheels, crits, combos and a ×20 Click Storm",
+        "40 trophies — and your eternal rivalry with SparkyBarkyBoy"
+      ],
+      "logo": "assets/clicker-pinwheel.svg",
+      "logoAlt": "Adrian's Super Cool Clicker Game logo — a colourful pinwheel",
+      "logoFill": false,
+      "screenshots": [
+        { "src": "assets/shots/clicker-game.webp", "alt": "Clicker game screen with a colourful pinwheel, score display, shop and the You vs Sparky rivalry panel", "caption": "Click the pinwheel, buy generators, and stay ahead of SparkyBarkyBoy." }
+      ],
+      "playLocal": "../clickergame/index.html",
+      "playHosted": "",
+      "playLabel": "Play the Clicker Game",
+      "github": { "url": "https://github.com/LordChinaLlama/clickergame", "label": "View the code on GitHub" },
+      "metaDescription": "Click the pinwheel, build an idle empire, catch golden pinwheels, ascend for prestige stars — and beat SparkyBarkyBoy."
+    },
+    {
+      "slug": "halcyon",
+      "title": "Halcyon",
+      "featured": false,
+      "accent": "#c87f4a",
+      "chips": ["New release", "Off-site play", "h.sparkycraft.com"],
+      "cardDesc": "A brand-new game from ChinaLlama Games — play it at its official site, h.sparkycraft.com.",
+      "lede": "A brand-new game from ChinaLlama Games — play it at its official site.",
+      "body": [
+        "Halcyon's official link is <strong>h.sparkycraft.com</strong> — the button below takes you straight there. Its code lives on GitHub at <strong>ddalcu/halcyon</strong>."
+      ],
+      "features": [
+        "Playable now at its official site: h.sparkycraft.com",
+        "Source code on GitHub at ddalcu/halcyon"
+      ],
+      "logo": "assets/halcyon.webp",
+      "logoAlt": "Halcyon logo — rusty metal lettering on black",
+      "logoFill": false,
+      "screenshots": [],
+      "playLocal": "",
+      "playHosted": "https://h.sparkycraft.com/",
+      "playLabel": "Play Halcyon",
+      "github": { "url": "https://github.com/ddalcu/halcyon", "label": "github.com/ddalcu/halcyon" },
+      "metaDescription": "Halcyon, a new game from ChinaLlama Games — play it at h.sparkycraft.com."
+    }
+  ]
+}

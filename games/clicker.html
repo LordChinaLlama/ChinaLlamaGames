@@ -3,9 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adrian's Super Cool Clicker Game — ChinaLlama Games</title>
+<title>Adrian&#x27;s Super Cool Clicker Game — ChinaLlama Games</title>
 <meta name="description" content="Click the pinwheel, build an idle empire, catch golden pinwheels, ascend for prestige stars — and beat SparkyBarkyBoy.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adrian&#x27;s Super Cool Clicker Game">
+<meta property="og:description" content="Click the pinwheel, build an idle empire, catch golden pinwheels, ascend for prestige stars — and beat SparkyBarkyBoy.">
+<meta property="og:image" content="../assets/shots/clicker-game.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adrian&#x27;s Super Cool Clicker Game">
+<meta name="twitter:description" content="Click the pinwheel, build an idle empire, catch golden pinwheels, ascend for prestige stars — and beat SparkyBarkyBoy.">
+<meta name="twitter:image" content="../assets/shots/clicker-game.webp">
 <link rel="icon" href="../assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="../assets/chinalama-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -14,42 +24,61 @@
 <body>
 
 <header class="site-header compact">
-  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home" style="display:block;">
-    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false"></span>
+  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home">
+    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195"></span>
   </a>
   <a class="site-title-link" href="../index.html" aria-label="ChinaLlama Games — home">
-    <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
+    <h1 id="siteTitle" class="compact-title" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
   </a>
 </header>
 
-<main class="game-page">
+<main class="game-page" style="--accent: #ffb020">
   <a class="back-btn" href="../index.html">&#8592; All games</a>
 
   <figure class="logo-stage">
-    <img src="../assets/clicker-pinwheel.svg" alt="Colourful pinwheel logo" draggable="false">
+    <img src="../assets/clicker-pinwheel.svg" alt="Adrian&#x27;s Super Cool Clicker Game logo — a colourful pinwheel" draggable="false" width="200" height="200">
   </figure>
 
-  <h2 class="game-title">Adrian&rsquo;s Super Cool Clicker Game</h2>
+  <h2 class="game-title">Adrian&#x27;s Super Cool Clicker Game</h2>
+  <p class="chips"><span class="chip">Idle clicker</span> <span class="chip">Solo</span> <span class="chip">Beat Sparky</span></p>
   <p class="game-lede">Click the pinwheel, chase golden pinwheels, and beat Sparky.</p>
   <div class="game-body">
-    <p>Spend what you earn on generators that earn automatically &mdash; even while you&rsquo;re away &mdash; then ascend for Prestige Stars when a run slows down and start bigger.</p>
-    <ul>
-      <li>11 auto-earning generators, ~50 upgrades, quests and lucky spins</li>
-      <li>Golden pinwheels, crits, combos and a &times;20 Click Storm</li>
-      <li>40 trophies &mdash; and your eternal rivalry with SparkyBarkyBoy</li>
-    </ul>
+      <p>Spend what you earn on generators that earn automatically — even while you're away — then ascend for Prestige Stars when a run slows down and start bigger.</p>
+      <ul>
+        <li>11 auto-earning generators, ~50 upgrades, quests and lucky spins</li>
+        <li>Golden pinwheels, crits, combos and a ×20 Click Storm</li>
+        <li>40 trophies — and your eternal rivalry with SparkyBarkyBoy</li>
+      </ul>
   </div>
 
-  <!-- PLAY LINK (local): the clicker game sits next to this site folder.
-       On GitHub Pages, replace this href with the game's hosted URL. -->
-  <a class="play-btn" href="../../clickergame/index.html">&#9654; Play the Clicker Game</a>
+  <a class="play-btn" id="play" href="../../clickergame/index.html" data-play-slug="clicker">&#9654; Play the Clicker Game</a>
   <br>
   <a class="github-link" href="https://github.com/LordChinaLlama/clickergame" target="_blank" rel="noopener">View the code on GitHub &#8599;</a>
+
+<section class="shots" aria-label="Screenshots">
+    <h3 class="shots-title">Screenshots</h3>
+    <div class="shots-grid">
+      <figure>
+        <a class="shot" href="../assets/shots/clicker-game.webp"><img src="../assets/shots/clicker-game.webp" alt="Clicker game screen with a colourful pinwheel, score display, shop and the You vs Sparky rivalry panel" draggable="false" loading="lazy" width="1280" height="800"></a>
+        <figcaption>Click the pinwheel, buy generators, and stay ahead of SparkyBarkyBoy.</figcaption>
+      </figure>
+    </div>
+  </section>
 </main>
 
+<nav class="next-game" aria-label="Next game">
+  <a href="halcyon.html">Next game: Halcyon &#8594;</a>
+</nav>
+
 <footer class="site-footer">
-  <p class="small">ChinaLlama Games &middot; (2026)</p>
+  <p class="small">ChinaLlama Games &middot; &copy; <span id="yearNow">2026</span></p>
 </footer>
+
+<dialog class="lightbox" id="shotLightbox" aria-label="Screenshot viewer">
+  <button type="button" class="lightbox-close" id="shotClose" aria-label="Close screenshot">&times;</button>
+  <img id="shotImg" src="" alt="">
+  <p id="shotCaption"></p>
+</dialog>
 
 <script src="../script.js"></script>
 </body>

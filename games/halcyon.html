@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Halcyon — ChinaLlama Games</title>
 <meta name="description" content="Halcyon, a new game from ChinaLlama Games — play it at h.sparkycraft.com.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Halcyon">
+<meta property="og:description" content="Halcyon, a new game from ChinaLlama Games — play it at h.sparkycraft.com.">
+<meta property="og:image" content="../assets/halcyon.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Halcyon">
+<meta name="twitter:description" content="Halcyon, a new game from ChinaLlama Games — play it at h.sparkycraft.com.">
+<meta name="twitter:image" content="../assets/halcyon.webp">
 <link rel="icon" href="../assets/chinalama-logo.png">
+<link rel="apple-touch-icon" href="../assets/chinalama-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -14,36 +24,48 @@
 <body>
 
 <header class="site-header compact">
-  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home" style="display:block;">
-    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false"></span>
+  <a class="logo-btn" href="../index.html" aria-label="Back to ChinaLlama Games home">
+    <span class="logo-spin"><img src="../assets/chinalama-logo.png" alt="" draggable="false" width="190" height="195"></span>
   </a>
   <a class="site-title-link" href="../index.html" aria-label="ChinaLlama Games — home">
-    <h1 id="siteTitle" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
+    <h1 id="siteTitle" class="compact-title" aria-label="ChinaLlama Games">ChinaLlama Games</h1>
   </a>
 </header>
 
-<main class="game-page">
+<main class="game-page" style="--accent: #c87f4a">
   <a class="back-btn" href="../index.html">&#8592; All games</a>
 
   <figure class="logo-stage">
-    <img src="../assets/halcyon.png" alt="Halcyon logo" draggable="false">
+    <img src="../assets/halcyon.webp" alt="Halcyon logo — rusty metal lettering on black" draggable="false" width="1400" height="354">
   </figure>
 
   <h2 class="game-title">Halcyon</h2>
-  <p class="game-lede">A brand-new game from ChinaLlama Games &mdash; play it at its official site.</p>
+  <p class="chips"><span class="chip">New release</span> <span class="chip">Off-site play</span> <span class="chip">h.sparkycraft.com</span></p>
+  <p class="game-lede">A brand-new game from ChinaLlama Games — play it at its official site.</p>
   <div class="game-body">
-    <p>Halcyon&rsquo;s official link is <strong>h.sparkycraft.com</strong> &mdash; the button below takes you straight there. Its code lives on GitHub at <strong>ddalcu/halcyon</strong>.</p>
+      <p>Halcyon's official link is <strong>h.sparkycraft.com</strong> — the button below takes you straight there. Its code lives on GitHub at <strong>ddalcu/halcyon</strong>.</p>
+      <ul>
+        <li>Playable now at its official site: h.sparkycraft.com</li>
+        <li>Source code on GitHub at ddalcu/halcyon</li>
+      </ul>
   </div>
 
-  <!-- PLAY LINK: Halcyon's official site. The GitHub repo stays as the secondary link below. -->
-  <a class="play-btn" href="https://h.sparkycraft.com/" target="_blank" rel="noopener">&#9654; Play Halcyon</a>
+  <a class="play-btn" id="play" href="https://h.sparkycraft.com/" target="_blank" rel="noopener" data-play-slug="halcyon">&#9654; Play Halcyon</a>
   <br>
   <a class="github-link" href="https://github.com/ddalcu/halcyon" target="_blank" rel="noopener">github.com/ddalcu/halcyon &#8599;</a>
+
+
 </main>
 
+<nav class="next-game" aria-label="Next game">
+  <a href="win-the-white-house.html">Next game: Win the White House &#8594;</a>
+</nav>
+
 <footer class="site-footer">
-  <p class="small">ChinaLlama Games &middot; (2026)</p>
+  <p class="small">ChinaLlama Games &middot; &copy; <span id="yearNow">2026</span></p>
 </footer>
+
+
 
 <script src="../script.js"></script>
 </body>
