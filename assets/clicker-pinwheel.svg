@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Clicker game pinwheel, matching the in-game art (game.js buildPinwheel). -->
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#f87171" stroke="rgba(0,0,0,.18)" stroke-width="1.6"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#fb923c" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(45 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#facc15" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(90 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#4ade80" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(135 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#22d3ee" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(180 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#818cf8" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(225 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#e879f9" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(270 100 100)"/>
+  <polygon points="100,100 100,4 133.6,50.9 167.9,32.1" fill="#f472b6" stroke="rgba(0,0,0,.18)" stroke-width="1.6" transform="rotate(315 100 100)"/>
+  <circle cx="100" cy="100" r="17" fill="#ffd94d" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+  <text x="100" y="107" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#333333">A</text>
+</svg>

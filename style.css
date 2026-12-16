@@ -1,0 +1,348 @@
+/* ChinaLlama Games — black background, big friendly 3D buttons (from the sketch). */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --btn-face: #d6d6d6;
+  --btn-edge: #8f8f8f;
+  --btn-dark: #2b2b2b;
+  --desc: #9a9a9a;
+  --title-font: "Anton", "Liberation Sans Narrow", "Arial Narrow", Impact, sans-serif;
+}
+
+html { min-height: 100%; }
+body {
+  background: #000;
+  color: #f2f2f2;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---------- Header: red/white logo + 3D title ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 48px);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 44px) clamp(16px, 3vw, 32px) 8px;
+}
+.site-header.compact { padding-top: 20px; padding-bottom: 0; }
+.site-header.compact .logo-btn { width: clamp(64px, 9vw, 96px); }
+.site-header.compact .site-title-link { text-decoration: none; }
+.site-header.compact h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+
+.logo-btn {
+  flex: 0 0 auto;
+  width: clamp(112px, 16vw, 198px);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.logo-btn:focus-visible { outline: 3px solid #ff3b30; outline-offset: 6px; border-radius: 12px; }
+.logo-spin {
+  display: block;
+  /* The logo asset is tight-cropped to the shape, so 50%/50% is its true centre. */
+  transform-origin: 50% 50%;
+  transition: transform 1.45s cubic-bezier(0.22, 1.25, 0.36, 1);
+  will-change: transform;
+}
+.logo-btn img { display: block; width: 100%; height: auto; user-select: none; }
+
+.header-text { min-width: 0; }
+h1 {
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 8vw, 6.8rem);
+  line-height: 1.02;
+  color: #fff;
+  white-space: nowrap;
+}
+/* Per-letter 3D extrusion. --sx/--sy are set by script.js from the mouse
+   position (the "light source"); the shadow falls away from the mouse.
+   Grey steps are used so the edge stays visible on the black background. */
+.tletter {
+  display: inline-block;
+  --sx: 0.55;
+  --sy: 1;
+  text-shadow:
+    calc(var(--sx) * 1px) calc(var(--sy) * 1px) 0 #555,
+    calc(var(--sx) * 2px) calc(var(--sy) * 2px) 0 #4c4c4c,
+    calc(var(--sx) * 3px) calc(var(--sy) * 3px) 0 #434343,
+    calc(var(--sx) * 4px) calc(var(--sy) * 4px) 0 #3a3a3a,
+    calc(var(--sx) * 5px) calc(var(--sy) * 5px) 0 #2c2c2c,
+    calc(var(--sx) * 6px) calc(var(--sy) * 6px) 0 #202020,
+    calc(var(--sx) * 7px) calc(var(--sy) * 7px) 0 #141414,
+    calc(var(--sx) * 8px) calc(var(--sy) * 8px) 0 #090909;
+}
+.tspace { display: inline-block; width: 0.28em; }
+
+.tagline {
+  margin-top: clamp(10px, 1.6vw, 18px);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.3vw, 1.6rem);
+  color: #ececec;
+  text-align: center;
+}
+.year { text-align: center; font-size: clamp(0.85rem, 1.6vw, 1.05rem); color: #d9d9d9; margin-top: 2px; }
+.spin-hint { text-align: center; font-style: italic; font-size: 0.82rem; color: #6f6f6f; margin-top: 8px; }
+
+/* ---------- Games grid + big 3D friendly buttons ---------- */
+main { flex: 1; width: 100%; }
+.games-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px) clamp(16px, 3vw, 32px) 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(26px, 3.5vw, 44px) clamp(18px, 2.5vw, 28px);
+}
+.game-item { text-align: center; }
+
+.game-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 3 / 1.08;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 3px solid var(--btn-dark);
+  background: linear-gradient(180deg, #ececec 0%, var(--btn-face) 45%, #c2c2c2 100%);
+  box-shadow:
+    0 10px 0 var(--btn-edge),
+    0 20px 30px rgba(0, 0, 0, 0.55),
+    inset 0 2px 0 #ffffff,
+    inset 0 -7px 0 rgba(0, 0, 0, 0.13);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.game-btn img {
+  max-width: 88%;
+  max-height: 88%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.18));
+  transition: transform 0.15s ease;
+}
+/* Stretched-to-fill variant (Win the White House): image fills the whole button face. */
+.game-btn.stretch { padding: 0; }
+.game-btn.stretch img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: fill; filter: none; border-radius: 15px; }
+.game-btn.stretch:hover img { transform: none; }
+
+.game-btn:hover { transform: translateY(-4px); box-shadow: 0 14px 0 var(--btn-edge), 0 26px 34px rgba(0,0,0,0.55), inset 0 2px 0 #fff, inset 0 -7px 0 rgba(0,0,0,0.13); }
+.game-btn:hover img { transform: scale(1.04); }
+.game-btn:active { transform: translateY(7px); box-shadow: 0 3px 0 var(--btn-edge), 0 8px 16px rgba(0,0,0,0.5), inset 0 2px 0 #fff, inset 0 -7px 0 rgba(0,0,0,0.13); }
+.game-btn:focus-visible { outline: 3px solid #ff3b30; outline-offset: 4px; }
+
+.game-desc {
+  margin-top: 24px;
+  padding: 0 10px;
+  color: var(--desc);
+  font-style: italic;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.5;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { text-align: center; padding: 54px 20px 38px; }
+.site-footer p { font-style: italic; font-size: 0.95rem; color: #8a8a8a; }
+.site-footer .small { font-size: 0.85rem; color: #6f6f6f; }
+
+/* ---------- Game pages ---------- */
+.game-page {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 36px) clamp(16px, 3vw, 32px) 10px;
+  text-align: center;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--btn-dark);
+  background: linear-gradient(180deg, #ececec, #c9c9c9);
+  color: #161616;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--btn-edge), inset 0 1px 0 #fff;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.back-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--btn-edge), inset 0 1px 0 #fff; }
+.back-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--btn-edge), inset 0 1px 0 #fff; }
+.back-btn:focus-visible { outline: 3px solid #ff3b30; outline-offset: 3px; }
+
+.logo-stage {
+  margin-top: clamp(24px, 4vw, 40px);
+  border-radius: 26px;
+  border: 3px solid var(--btn-dark);
+  background: linear-gradient(180deg, #ececec 0%, var(--btn-face) 45%, #c2c2c2 100%);
+  box-shadow: 0 12px 0 var(--btn-edge), 0 24px 36px rgba(0,0,0,0.55), inset 0 2px 0 #fff, inset 0 -8px 0 rgba(0,0,0,0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(170px, 30vw, 300px);
+  padding: clamp(18px, 3vw, 30px);
+}
+.logo-stage img { max-width: 92%; max-height: 260px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0,0,0,0.18)); user-select: none; }
+
+.game-title {
+  margin-top: clamp(28px, 4vw, 44px);
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  line-height: 1.08;
+  color: #fff;
+  white-space: normal;
+  text-shadow: 2px 2px 0 #4c4c4c, 4px 4px 0 #404040, 6px 6px 0 #343434, 8px 8px 0 #2a2a2a, 10px 10px 0 #222;
+}
+.game-lede { margin-top: 18px; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.6; color: #ececec; }
+.game-body { margin-top: 14px; font-size: 1rem; line-height: 1.65; color: #bdbdbd; }
+.game-body ul { list-style: none; margin-top: 16px; }
+.game-body li { margin-top: 8px; }
+.game-body li::before { content: "▸ "; color: #ff3b30; font-weight: 900; }
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: 17px 46px;
+  border-radius: 18px;
+  border: 3px solid #4d0000;
+  background: linear-gradient(180deg, #ff6b5e 0%, #f5311f 55%, #d81e0d 100%);
+  color: #fff;
+  font-family: var(--title-font);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  box-shadow: 0 9px 0 #7a1206, 0 18px 28px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -6px 0 rgba(0,0,0,0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.play-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 0 #7a1206, 0 24px 32px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -6px 0 rgba(0,0,0,0.18); }
+.play-btn:active { transform: translateY(7px); box-shadow: 0 2px 0 #7a1206, 0 8px 16px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -6px 0 rgba(0,0,0,0.18); }
+.play-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.play-btn.disabled {
+  background: linear-gradient(180deg, #d9d9d9, #b5b5b5);
+  border-color: #555;
+  color: #5c5c5c;
+  cursor: not-allowed;
+  box-shadow: 0 9px 0 #8a8a8a, inset 0 2px 0 #fff;
+}
+.play-btn.disabled:hover, .play-btn.disabled:active { transform: none; box-shadow: 0 9px 0 #8a8a8a, inset 0 2px 0 #fff; }
+.github-link { display: inline-block; margin-top: 20px; color: #9a9a9a; font-style: italic; font-size: 0.95rem; }
+.github-link:hover { color: #fff; }
+.github-link:focus-visible { outline: 2px solid #ff3b30; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Entrance choreography (homepage only, plays once on load) ---------- */
+/* 1. Logo spins in from off-screen left and thuds into place.
+   2. Title letters fall one by one, squash on impact (the thud), bounce, settle.
+   3. Buttons rise out of the shadows and pop into 3D, each with a burst of
+      little radiating lines at the moment it pops.
+   4. The remaining text fades in, and the "click the logo" hint waits 20s. */
+@keyframes logoIn {
+  0% { transform: translateX(-115vw) rotate(-640deg); opacity: 0; }
+  18% { opacity: 1; }
+  55% { transform: translateX(14px) rotate(18deg); }
+  72% { transform: translateX(-5px) rotate(-7deg); }
+  88% { transform: translateX(2px) rotate(2deg); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes letterFall {
+  0% { transform: translateY(-5.5em) rotate(var(--rot, 0deg)); opacity: 0; }
+  14% { opacity: 1; }
+  50% { transform: translateY(0) rotate(calc(var(--rot, 0deg) * 0.25)) scale(1, 1); opacity: 1; }
+  60% { transform: translateY(0.05em) scale(1.16, 0.78); }
+  72% { transform: translateY(-0.2em) scale(0.95, 1.09); }
+  84% { transform: translateY(0) scale(1.06, 0.93); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes buttonIn {
+  0% {
+    opacity: 0;
+    transform: translateY(58px) scale(0.9);
+    filter: brightness(0.3) blur(3px);
+    box-shadow: 0 34px 55px rgba(0, 0, 0, 0.95), inset 0 2px 0 #ffffff, inset 0 -7px 0 rgba(0, 0, 0, 0.13);
+  }
+  55% { opacity: 1; transform: translateY(-7px) scale(1.045); filter: none; }
+  72% { transform: translateY(2px) scale(0.985); }
+  86% { transform: translateY(-2px) scale(1.01); }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    box-shadow: 0 10px 0 var(--btn-edge), 0 20px 30px rgba(0, 0, 0, 0.55), inset 0 2px 0 #ffffff, inset 0 -7px 0 rgba(0, 0, 0, 0.13);
+  }
+}
+@keyframes popBurst {
+  0% { opacity: 0; transform: scale(0.72) rotate(-4deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.14) rotate(3deg); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+body.home .logo-btn { animation: logoIn 1.7s cubic-bezier(0.25, 0.9, 0.35, 1) 0.1s backwards; }
+body.home .tletter { animation: letterFall 0.8s cubic-bezier(0.3, 0.6, 0.4, 1) backwards; }
+
+.game-item:nth-child(1) { --reveal-delay: 3.15s; }
+.game-item:nth-child(2) { --reveal-delay: 3.38s; }
+.game-item:nth-child(3) { --reveal-delay: 3.61s; }
+.game-item:nth-child(4) { --reveal-delay: 3.84s; }
+
+body.home .game-btn { animation: buttonIn 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) var(--reveal-delay, 3.15s) backwards; }
+.game-btn::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  padding: 16px;
+  border-radius: 26px;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-conic-gradient(from -12deg, rgba(255, 59, 48, 0) 0deg 13deg, rgba(255, 59, 48, 0.95) 13deg 16.5deg, rgba(255, 59, 48, 0) 16.5deg 30deg);
+  /* Show only the padding frame, so the conic rays appear as little dashes hugging the button. */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+body.home .game-btn::before { animation: popBurst 0.5s ease-out calc(var(--reveal-delay, 3.15s) + 0.5s) backwards; }
+body.home .game-desc { animation: fadeUp 0.65s ease-out calc(var(--reveal-delay, 3.15s) + 0.85s) backwards; }
+
+body.home .tagline { animation: fadeUp 0.7s ease-out 4.35s backwards; }
+body.home .year { animation: fadeUp 0.7s ease-out 4.6s backwards; }
+body.home .site-footer { animation: fadeUp 0.7s ease-out 5.05s backwards; }
+body.home .spin-hint { animation: fadeUp 0.8s ease-out 20s backwards; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .games-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .site-header { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .header-text { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  h1 { white-space: normal; }
+  .games-grid { grid-template-columns: 1fr; }
+  .game-btn { aspect-ratio: 3 / 1.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-spin, .game-btn, .game-btn img, .back-btn, .play-btn { transition: none; }
+  body.home .logo-btn, body.home .tletter, body.home .game-btn,
+  body.home .game-btn::before, body.home .game-desc, body.home .tagline,
+  body.home .year, body.home .site-footer, body.home .spin-hint { animation: none !important; }
+}
